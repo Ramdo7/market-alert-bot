@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:truth="https://trumpstruth.org/ns/truth"
+     xmlns:archive="https://trumpstruth.org/ns/archive">
+  <channel>
+    <title>Trump's Truth</title>
+    <link>https://www.trumpstruth.org</link>
+    <description>Archive of Donald Trump's Truth Social posts</description>
+    <item>
+      <title><![CDATA[Effective immediately, a 50% Tariff will be placed on all semiconductors imported into the United States...]]></title>
+      <link>https://www.trumpstruth.org/statuses/43930</link>
+      <guid>https://www.trumpstruth.org/statuses/43930</guid>
+      <description><![CDATA[<p>Effective immediately, a 50% Tariff will be placed on all semiconductors imported into the United States. Thank you for your attention to this matter!</p>]]></description>
+      <dc:creator>Donald J. Trump</dc:creator>
+      <pubDate>Thu, 10 Dec 2026 19:12:15 +0000</pubDate>
+      <truth:originalUrl>https://truthsocial.com/@realDonaldTrump/117763600257404139</truth:originalUrl>
+      <truth:originalId>117763600257404139</truth:originalId>
+      <archive:postType>original</archive:postType>
+    </item>
+  </channel>
+</rss>
