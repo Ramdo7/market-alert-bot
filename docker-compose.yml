@@ -1,0 +1,21 @@
+services:
+  bot:
+    build: .
+    image: market-alert-bot:latest
+    container_name: market-alert-bot
+    restart: unless-stopped        # come back after crashes and server reboots
+    env_file: .env                 # secrets and settings, never baked into the image
+    environment:
+      TZ: Europe/Madrid            # log timestamps in local time
+    volumes:
+      - bot-data:/app/data         # SQLite memory survives rebuilds and updates
+      - ./config:/app/config:ro    # edit sources.yaml without rebuilding
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"            # cap disk used by logs at ~30 MB
+        max-file: "3"
+
+volumes:
+  bot-data:

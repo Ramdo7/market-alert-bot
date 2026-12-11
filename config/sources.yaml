@@ -1,0 +1,73 @@
+# News sources polled every cycle.
+#
+#   type:  rss          -> any RSS/Atom feed (needs `url`)
+#          google_news  -> Google News search feed (needs `query`; add `when:1h` for freshness)
+#          truthsocial  -> a Truth Social account timeline (needs `handle`)
+#   kind:  news | official | trump
+#          `official` and `trump` items skip the keyword pre-filter and always reach the LLM.
+#
+# Run `python -m marketbot check-sources` after editing to see which feeds work.
+
+sources:
+  # --- Donald Trump --------------------------------------------------------------
+  - name: Truth Social @realDonaldTrump
+    type: truthsocial
+    kind: trump
+    handle: realDonaldTrump
+
+  # Independent archive of the same posts. Shares the original post id with the
+  # source above, so a post seen through both is only processed once.
+  - name: Trump's Truth archive
+    type: rss
+    kind: trump
+    url: https://www.trumpstruth.org/feed
+    external_id_field: truth_originalid
+    external_id_prefix: "truth:"
+
+  # --- Official sources ----------------------------------------------------------
+  - name: Federal Reserve
+    type: rss
+    kind: official
+    url: https://www.federalreserve.gov/feeds/press_all.xml
+
+  - name: NVIDIA Newsroom
+    type: rss
+    kind: official
+    url: https://nvidianews.nvidia.com/releases.xml
+
+  # --- Aggregated breaking news (headlines from Reuters, Bloomberg, AP, CNBC...) --
+  - name: Google News - markets and macro
+    type: google_news
+    query: '("stock market" OR "S&P 500" OR Nasdaq OR "Federal Reserve" OR tariffs OR "emerging markets") when:1h'
+
+  - name: Google News - Nvidia and Anthropic
+    type: google_news
+    query: '(Nvidia OR Anthropic) when:1h'
+
+  - name: Google News - oil
+    type: google_news
+    query: '(OPEC OR "oil prices" OR "crude oil" OR Brent) when:1h'
+
+  - name: Google News - Bitcoin
+    type: google_news
+    query: '(Bitcoin OR "crypto market") when:1h'
+
+  # --- Outlets --------------------------------------------------------------------
+  - name: MarketWatch Top Stories
+    type: rss
+    url: https://feeds.content.dowjones.io/public/rss/mw_topstories
+
+  - name: CNBC Top News
+    type: rss
+    url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114
+
+  # Disabled: answers 429 Too Many Requests to the bot. Crypto is covered by
+  # Cointelegraph and the Google News Bitcoin feed.
+  - name: CoinDesk
+    type: rss
+    enabled: false
+    url: https://www.coindesk.com/arc/outboundfeeds/rss/
+
+  - name: Cointelegraph
+    type: rss
+    url: https://cointelegraph.com/rss

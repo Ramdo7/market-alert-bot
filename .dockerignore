@@ -1,0 +1,15 @@
+# Secrets and local state never go into the image
+.env
+data/
+
+# Development files
+.git/
+.github/
+.venv/
+.vscode/
+tests/
+docs/
+**/__pycache__/
+**/*.egg-info/
+.pytest_cache/
+.ruff_cache/
