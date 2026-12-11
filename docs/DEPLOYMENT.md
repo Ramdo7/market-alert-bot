@@ -32,11 +32,14 @@ sudo apt update && sudo apt upgrade -y
 sudo ufw allow OpenSSH
 sudo ufw enable
 
-# Key-only SSH, no root login
-sudo sshd -T | grep -E "passwordauthentication|permitrootlogin"
-printf "PasswordAuthentication no\nPermitRootLogin no\n" \
-  | sudo tee /etc/ssh/sshd_config.d/99-hardening.conf
-sudo systemctl reload ssh
+# Key-only SSH, no root login. The file name starts with 00- on purpose: sshd keeps
+# the FIRST value it reads for each option, and images often ship a
+# 50-cloud-init.conf that sets "PasswordAuthentication yes".
+printf "PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\n" \
+  | sudo tee /etc/ssh/sshd_config.d/00-hardening.conf
+sudo sshd -t && sudo systemctl reload ssh
+sudo sshd -T | grep -E "^(passwordauthentication|kbdinteractiveauthentication|permitrootlogin) "
+# expected: all three set to "no"
 ```
 
 > Before closing your session, open a **second** terminal and check that
